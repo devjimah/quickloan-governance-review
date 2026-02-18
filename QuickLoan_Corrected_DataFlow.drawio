@@ -1,0 +1,183 @@
+<mxfile host="app.diagrams.net" modified="2026-02-18T13:55:00.000Z" agent="Data Governance Consultant" version="22.0.0" type="device">
+  <diagram name="Corrected Data Flow" id="quickloan-corrected-flow">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="&lt;b&gt;QuickLoan — Corrected Data Flow Diagram&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="450" y="20" width="450" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1: User Mobile App (CORRECTED - green) -->
+        <mxCell id="step1" value="&lt;b&gt;1. User Mobile App&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Minimal data only:&lt;br&gt;Name, ID, Income,&lt;br&gt;Employment, M-Money)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Annotation 1 -->
+        <mxCell id="ann1" value="&lt;font color=&quot;#CC0000&quot;&gt;&lt;b&gt;¹ DATA MINIMIZATION&lt;/b&gt;&lt;br&gt;Removed: contact list,&lt;br&gt;GPS tracking, device logs&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ann1_link" style="dashed=1;strokeColor=#d6b656;endArrow=none;" edge="1" source="ann1" target="step1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 1→2 -->
+        <mxCell id="arrow1" value="minimal,&amp;nbsp;&lt;br&gt;purpose-limited&amp;nbsp;&lt;br&gt;data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;fontSize=10;fontColor=#666666;" edge="1" source="step1" target="step2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 2: API Gateway + Consent Gate (CORRECTED - green) -->
+        <mxCell id="step2" value="&lt;b&gt;2. API Gateway&lt;br&gt;+ Consent Gate&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="120" width="180" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Annotation 2 -->
+        <mxCell id="ann2" value="&lt;font color=&quot;#CC0000&quot;&gt;&lt;b&gt;² CONSENT GATE&lt;/b&gt;&lt;br&gt;Explicit consent captured&lt;br&gt;&amp; logged before storage&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="240" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ann2_link" style="dashed=1;strokeColor=#d6b656;endArrow=none;" edge="1" source="ann2" target="step2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 2→3 -->
+        <mxCell id="arrow2" value="consent verified&amp;nbsp;&lt;br&gt;&amp; logged" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;fontSize=10;fontColor=#666666;" edge="1" source="step2" target="step3" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3: Raw Data DB (CORRECTED - green) -->
+        <mxCell id="step3" value="&lt;b&gt;3. Raw Data DB&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Classified &amp;&lt;br&gt;Retention-Tagged)&lt;/i&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="110" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Annotation 3 -->
+        <mxCell id="ann3" value="&lt;font color=&quot;#CC0000&quot;&gt;&lt;b&gt;³ CLASSIFICATION &amp;&lt;br&gt;RETENTION POLICIES&lt;/b&gt;&lt;br&gt;4-tier tags + auto-purge&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="250" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ann3_link" style="dashed=1;strokeColor=#d6b656;endArrow=none;" edge="1" source="ann3" target="step3" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 3→5 -->
+        <mxCell id="arrow3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;" edge="1" source="step3" target="step5" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 5: Preprocessing Service (CORRECTED - green) -->
+        <mxCell id="step5" value="&lt;b&gt;5. Preprocessing Service&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Validation, Standardization&lt;br&gt;&amp; PII Handling)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="840" y="120" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Annotation 4 -->
+        <mxCell id="ann4" value="&lt;font color=&quot;#CC0000&quot;&gt;&lt;b&gt;⁴ PII HANDLING&lt;/b&gt;&lt;br&gt;Tokenization &amp;&lt;br&gt;pseudonymization applied&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="840" y="240" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ann4_link" style="dashed=1;strokeColor=#d6b656;endArrow=none;" edge="1" source="ann4" target="step5" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 5→6 -->
+        <mxCell id="arrow4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;" edge="1" source="step5" target="step6" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 6: LoanScore ML Model (blue - unchanged) -->
+        <mxCell id="step6" value="&lt;b&gt;6. LoanScore&lt;br&gt;ML Model&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="120" width="160" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 6→7 -->
+        <mxCell id="arrow5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;" edge="1" source="step6" target="step7" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 7: Decision Service + Audit Log (CORRECTED - green) -->
+        <mxCell id="step7" value="&lt;b&gt;7. Decision Service&lt;/b&gt;&lt;br&gt;&lt;i&gt;(+ Audit Log &amp;&lt;br&gt;Reason Codes)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="380" width="160" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Annotation 5 -->
+        <mxCell id="ann5" value="&lt;font color=&quot;#CC0000&quot;&gt;&lt;b&gt;⁵ TRANSPARENCY&lt;br&gt;&amp; AUDIT LOGGING&lt;/b&gt;&lt;br&gt;Every decision logged with&lt;br&gt;features, score &amp; reason codes&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="370" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ann5_link" style="dashed=1;strokeColor=#d6b656;endArrow=none;" edge="1" source="ann5" target="step7" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 7→8 -->
+        <mxCell id="arrow6" value="decision&amp;nbsp;&lt;br&gt;result" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;fontSize=10;fontColor=#666666;" edge="1" source="step7" target="step8" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 8: Customer Notification -->
+        <mxCell id="step8" value="&lt;b&gt;8. Customer&lt;br&gt;Notification&lt;/b&gt;&lt;br&gt;&lt;i&gt;(SMS / Email)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="840" y="380" width="160" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 7→9 -->
+        <mxCell id="arrow7" value="anonymized&amp;nbsp;&lt;br&gt;analytics data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;fontSize=10;fontColor=#666666;" edge="1" source="step7" target="step9" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 9: Analytics DB (CORRECTED - green) -->
+        <mxCell id="step9" value="&lt;b&gt;9. Analytics DB&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Masked /&lt;br&gt;Anonymized)&lt;/i&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="370" width="160" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Annotation 6a -->
+        <mxCell id="ann6a" value="&lt;font color=&quot;#CC0000&quot;&gt;&lt;b&gt;⁶ DATA MASKING&lt;/b&gt;&lt;br&gt;PII masked / k-anonymized&lt;br&gt;before storage in Analytics&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="510" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ann6a_link" style="dashed=1;strokeColor=#d6b656;endArrow=none;" edge="1" source="ann6a" target="step9" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 9→10 -->
+        <mxCell id="arrow8" value="fully&amp;nbsp;&lt;br&gt;anonymized" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;fontSize=10;fontColor=#666666;" edge="1" source="step9" target="step10" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Step 10: 3rd-Party Partner (CORRECTED - green) -->
+        <mxCell id="step10" value="&lt;b&gt;10. 3rd-Party Partner&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Anonymized Only)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="390" width="180" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Annotation 6b -->
+        <mxCell id="ann6b" value="&lt;font color=&quot;#CC0000&quot;&gt;&lt;b&gt;⁶ FULL ANONYMIZATION&lt;/b&gt;&lt;br&gt;No re-identification possible&lt;br&gt;for 3rd-party data sharing&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="510" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ann6b_link" style="dashed=1;strokeColor=#d6b656;endArrow=none;" edge="1" source="ann6b" target="step10" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="380" width="190" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_title" value="&lt;b&gt;Legend&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="385" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_green" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="55" y="415" width="20" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_green_text" value="Corrected Step" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="410" width="90" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_blue" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="55" y="440" width="20" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_blue_text" value="Unchanged Step" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="435" width="100" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_note" value="" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=8;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="55" y="465" width="20" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_note_text" value="Annotation" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="460" width="70" height="25" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
